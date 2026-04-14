@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: leads-prod-quota
+  namespace: leads-prod
+  labels:
+    app.kubernetes.io/managed-by: github-actions
+spec:
+  hard:
+    # CPU: worker(1) + backend(0.5) + frontend(0.25) = 1.75 → folga para rolling update
+    requests.cpu: "1"
+    limits.cpu: "4"
+    # Memória: worker(4Gi) + backend(1Gi) + frontend(256Mi) = ~5.25Gi → folga para rolling update
+    requests.memory: 2Gi
+    limits.memory: 10Gi
+    # Máximo de pods no namespace (3 apps × 2 durante rolling = 6, mais margem)
+    pods: "10"
+    # Limita criação de Services e ConfigMaps para evitar proliferação
+    services: "10"
+    configmaps: "20"

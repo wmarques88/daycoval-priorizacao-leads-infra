@@ -1,0 +1,15 @@
+# Política padrão: bloqueia todo ingress e egress não explicitamente permitido
+# Aplica-se a TODOS os pods do namespace leads-prod.
+# As políticas individuais de cada app estão nos respectivos repositórios (k8s/networkpolicy.yaml).
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-all
+  namespace: leads-prod
+  labels:
+    app.kubernetes.io/managed-by: github-actions
+spec:
+  podSelector: {}   # seleciona todos os pods do namespace
+  policyTypes:
+    - Ingress
+    - Egress
